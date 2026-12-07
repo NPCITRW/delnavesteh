@@ -836,6 +836,15 @@ html.opened .music-toggle {
   box-shadow: 0 8px 24px -16px rgba(74, 48, 24, 0.55);
 }
 
+/* Without JavaScript, skip the interactive opening and show the letter as a
+   plain readable page instead of a dead envelope. */
+html:not(.js) .opening { display: none; }
+html:not(.js) .letter-stage { display: block; }
+html:not(.js) #dust { display: none; }
+html:not(.js) .letter-actions { display: none; }
+html:not(.js) .live-time { display: none; }
+html:not(.js) .brand { color: #5b4030; }
+
 /* ---------- 9. Letter stage ---------- */
 .letter-stage {
   position: relative;
