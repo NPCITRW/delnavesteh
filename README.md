@@ -35,7 +35,7 @@ http://localhost:8123
 │   ├── js/vendor/             # GSAP و ScrollTrigger (محلی، بدون CDN)
 │   ├── fonts/                 # گندم، گلزار و وزیرمتن + مجوزها
 │   ├── audio/clair-de-lune.mp3
-│   └── img/favicon.svg
+│   └── img/                   # favicon.svg و og-cover.png
 ├── tools/og-cover.html        # صفحه‌ی ساخت تصویر پیش‌نمایش اشتراک‌گذاری
 ├── .nojekyll                  # مناسب GitHub Pages
 └── README.md
@@ -49,7 +49,7 @@ http://localhost:8123
 | عنوان صفحه | `index.html` → `h1.hero-title` و تگ `title` |
 | نام‌ها | `index.html` → `eyebrow`، `hero-sub`، `closing-sign` و متای Open Graph |
 | تاریخ نامه | `index.html` → `.paper-date` و `.date-stamp` |
-| موسیقی | فایل `assets/audio/clair-de-lune.mp3` را جایگزین کنید |
+| موسیقی | فایل `assets/audio/clair-de-lune.mp3` را جایگزین کنید و در `index.html` عدد `?v=1` را یک واحد بالا ببرید تا کش مرورگر تازه شود |
 | رنگ‌ها | `assets/css/style.css` → متغیرهای `:root` |
 | تاریخ زنده و ساعت | خودکار با `Intl.DateTimeFormat('fa-IR')` |
 
