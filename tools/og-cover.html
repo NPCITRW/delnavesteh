@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: "Gulzar";
+      src: url("../assets/fonts/Gulzar-Regular.woff2") format("woff2");
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Gandom";
+      src: url("../assets/fonts/Gandom.woff2") format("woff2");
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Vazirmatn";
+      src: url("../assets/fonts/Vazirmatn-Regular.woff2") format("woff2");
+      font-display: block;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background:
+        radial-gradient(80% 100% at 82% 0%, rgba(232, 196, 129, .18), transparent 56%),
+        radial-gradient(90% 90% at 8% 100%, rgba(192, 92, 80, .2), transparent 60%),
+        linear-gradient(160deg, #170e08 0%, #2a1a10 55%, #3a2415 100%);
+      color: #f6e9d3;
+      font-family: "Vazirmatn", sans-serif;
+      position: relative;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: .06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .moon {
+      position: absolute;
+      top: 58px;
+      left: 84px;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff9ec, #f2dfba 55%, #e3c691);
+      box-shadow: 0 0 70px 22px rgba(240, 214, 164, .18), inset -8px -10px 20px rgba(152, 112, 63, .28);
+    }
+    .moon::before, .moon::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(176, 136, 86, .22);
+    }
+    .moon::before { width: 18px; height: 18px; top: 22px; left: 28px; }
+    .moon::after { width: 11px; height: 11px; top: 52px; left: 55px; }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #fff3d6;
+      box-shadow: 0 0 8px 2px rgba(255, 236, 196, .5);
+      opacity: .7;
+    }
+    .s1 { top: 130px; left: 300px; }
+    .s2 { top: 96px; left: 470px; width: 2px; height: 2px; }
+    .s3 { top: 210px; left: 150px; width: 2px; height: 2px; }
+    .s4 { top: 300px; left: 380px; }
+    .s5 { top: 500px; left: 120px; width: 2px; height: 2px; }
+    .s6 { top: 70px; left: 760px; width: 2px; height: 2px; }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 74px 86px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 20px;
+      color: #e8c481;
+      letter-spacing: .02em;
+    }
+    .eyebrow i {
+      display: block;
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 196, 129, .8));
+    }
+    .eyebrow i:last-child {
+      background: linear-gradient(90deg, rgba(232, 196, 129, .8), transparent);
+    }
+    h1 {
+      margin: 26px 0 0;
+      font-family: "Gulzar", serif;
+      font-weight: 400;
+      font-size: 104px;
+      line-height: 1.55;
+      color: #fdf3e1;
+      text-shadow: 0 12px 40px rgba(232, 196, 129, .16);
+    }
+    .sub {
+      margin-top: 4px;
+      font-family: "Gandom", sans-serif;
+      font-size: 30px;
+      line-height: 2;
+      color: rgba(244, 230, 207, .78);
+    }
+    .meta {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      color: rgba(244, 230, 207, .55);
+    }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: #c05c50; }
+
+    .envelope {
+      position: absolute;
+      left: 92px;
+      bottom: 74px;
+      width: 300px;
+      height: 200px;
+      border-radius: 10px;
+      background: linear-gradient(170deg, #f7ecd6, #ead8b8);
+      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(126, 92, 56, .2);
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fdf8ec, #f2e4c9);
+      clip-path: polygon(0 30%, 50% 68%, 100% 30%, 100% 100%, 0 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+    }
+    .envelope::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 64%;
+      background: linear-gradient(180deg, #f8eed9, #edddbe);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .seal {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 50%;
+      width: 62px;
+      height: 62px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 34% 28%, #d97e6e, #b35046 60%, #9d463d);
+      border: 3px solid rgba(255, 246, 236, .42);
+      box-shadow: 0 10px 20px -8px rgba(100, 30, 25, .7);
+    }
+    .seal svg { width: 26px; height: 26px; color: #fff6ec; }
+    .peek {
+      position: absolute;
+      z-index: 2;
+      top: 8%;
+      left: 7%;
+      width: 86%;
+      height: 58%;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #fffdf6, #f7efdd);
+      box-shadow: 0 -2px 6px rgba(255, 255, 255, .7);
+    }
+    .peek::before {
+      content: "";
+      position: absolute;
+      top: 24px; right: 26px; left: 26px;
+      height: 3px;
+      border-radius: 3px;
+      background: rgba(90, 64, 44, .18);
+      box-shadow: 0 16px 0 rgba(90, 64, 44, .14), 0 32px 0 rgba(90, 64, 44, .1);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="moon"></div>
+  <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+  <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
+
+  <div class="wrap">
+    <div class="eyebrow"><i></i> از رضا، برای آیسو <i></i></div>
+    <h1>دل‌نوشته‌ای برای تو</h1>
+    <div class="sub">نامه‌ای کوچک، با حس‌های بزرگ</div>
+    <div class="meta"><span>۱۶ آذر ۱۴۰۵</span><span class="dot"></span><span>یک نامه‌ی خصوصی</span></div>
+  </div>
+
+  <div class="envelope">
+    <div class="peek"></div>
+    <div class="seal">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C7.1 16.4 2.6 12.9 2.6 8.7c0-3.1 2.3-5.4 5.2-5.4 1.7 0 3.2.8 4.2 2.1 1-1.3 2.5-2.1 4.2-2.1 2.9 0 5.2 2.3 5.2 5.4 0 4.2-4.5 7.7-8.6 11.3-.2.2-.5.3-.8.3Z" fill="currentColor"/></svg>
+    </div>
+  </div>
+</body>
+</html>
